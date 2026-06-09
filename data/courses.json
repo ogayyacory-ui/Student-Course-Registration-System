@@ -1,0 +1,20 @@
+[
+  {
+    "course_id": "PY101",
+    "course_name": "Python Fundamentals",
+    "trainer_name": "Mr. Joseph",
+    "capacity": 2
+  },
+  {
+    "course_id": "JS101",
+    "course_name": "JavaScript Basics",
+    "trainer_name": "Ms. Amina",
+    "capacity": 3
+  },
+  {
+    "course_id": "DB101",
+    "course_name": "Database Design",
+    "trainer_name": "Mr. Peter",
+    "capacity": 2
+  }
+]

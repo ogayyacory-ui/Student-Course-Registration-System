@@ -1,0 +1,20 @@
+[
+  {
+    "student_id": "S001",
+    "name": "Mary Wanjiku",
+    "email": "mary@example.com",
+    "phone_number": "0711111111"
+  },
+  {
+    "student_id": "S002",
+    "name": "John Mwangi",
+    "email": "john@example.com",
+    "phone_number": "0722222222"
+  },
+  {
+    "student_id": "S003",
+    "name": "Grace Njeri",
+    "email": "grace@example.com",
+    "phone_number": "0733333333"
+  }
+]
