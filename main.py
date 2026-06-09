@@ -1,7 +1,48 @@
 
+import json
+import os
+
 from services.school_system import SchoolSystem
 from model.student import Student
 from model.course import Course
+
+CONFIG_FILENAME = "config.json"
+DEFAULT_ADMIN_CREDENTIALS = {
+    "username": "admin",
+    "password": "admin123"
+}
+
+
+def load_admin_credentials():
+    script_dir = os.path.abspath(os.path.dirname(__file__))
+    config_path = os.path.join(script_dir, CONFIG_FILENAME)
+
+    if not os.path.exists(config_path):
+        with open(config_path, "w", encoding="utf-8") as config_file:
+            json.dump(DEFAULT_ADMIN_CREDENTIALS, config_file, indent=2)
+        return DEFAULT_ADMIN_CREDENTIALS.copy()
+
+    try:
+        with open(config_path, "r", encoding="utf-8") as config_file:
+            credentials = json.load(config_file)
+        if (
+            isinstance(credentials, dict)
+            and "username" in credentials
+            and "password" in credentials
+        ):
+            return {
+                "username": str(credentials["username"]),
+                "password": str(credentials["password"]),
+            }
+    except (json.JSONDecodeError, OSError):
+        pass
+
+    with open(config_path, "w", encoding="utf-8") as config_file:
+        json.dump(DEFAULT_ADMIN_CREDENTIALS, config_file, indent=2)
+    return DEFAULT_ADMIN_CREDENTIALS.copy()
+
+
+ADMIN_CREDENTIALS = load_admin_credentials()
 
 
 def print_menu():
@@ -34,7 +75,26 @@ def print_divider():
     print("-" * 40)
 
 
+def admin_login():
+    print("===== Admin Login =====")
+    for attempt in range(3):
+        username = input("Username: ").strip()
+        password = input("Password: ").strip()
+        if (
+            username == ADMIN_CREDENTIALS["username"]
+            and password == ADMIN_CREDENTIALS["password"]
+        ):
+            print("Login successful. Welcome, admin!\n")
+            return True
+        print("Invalid credentials. Please try again.\n")
+    print("Too many failed login attempts. Exiting.")
+    return False
+
+
 def main():
+    if not admin_login():
+        return
+
     system = SchoolSystem()
     print("Loaded saved data.")
 
